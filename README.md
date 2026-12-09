@@ -1,119 +1,68 @@
-<!--
-  /\ \ \__ _| |_ _ __ ___     /\/\   __ _  ___ _ __ ___  
- /  \/ / _` | __| '__/ _ \   /    \ / _` |/ __| '__/ _ \ 
-/ /\  / (_| | |_| | | (_) | / /\/\ \ (_| | (__| | | (_) |
-\_\ \/ \__,_|\__|_|  \___/  \/    \/\__,_|\___|_|  \___/                                                    
+# Natro Macro - UI revamp
 
-Thanks for downloading Natro Macro!
+> [!IMPORTANT]
+> **Unofficial Fan-Made Fork:** This macro is entirely based on **[Natro Macro](https://github.com/NatroTeam/NatroMacro)**, so please join [Natro Macro's official Discord server](https://discord.gg/natromacro) and try it there first, then come back here. I also recommend trying **[Revolution Macro](https://revolutionmacro.com)** too!
+>
+> **Natro Macro - UI revamp** is an independent, community-made **GNU GPL v3.0** fork that layers a modern dark/light WebView2 interface over Natro Macro's full 9-tab structure and engine. It is **not affiliated with, endorsed by, or maintained by** **Natro Team**, **Revolution Software LLC**, **Roblox Corporation**, or **Onett (Bee Swarm Simulator)**.
+>
+> **Do not request support for this fork in the official Natro Macro or Revolution Macro Discord servers.** Please open issues in this repository instead.
 
-To start the macro, just open 'START.bat'!
+> [!WARNING]
+> **No Auto-Updates & Maintenance Status:** This fork has **no auto-updater** and does **not** check for updates online (offline by default; only Discord webhook/bot is preserved). **There is no guarantee that I will continue maintaining or updating this project in the future.** Use it as-is.
 
-If you need help or want to discuss, join our Discord server!
+> [!NOTE]
+> **To Natro Macro and Revolution Macro developers:** If you want this project removed or need to contact me about it, please reach out to me on Discord (`_waidy`).
 
-Feel free to give us a Star on GitHub!
+---
 
-IMPORTANT:
-Make sure you are only downloading from an official source!
-The only official sources are:
- - our GitHub page (https://github.com/NatroTeam/NatroMacro)
- - our Discord server (https://discord.gg/natromacro)
+## Preview
 
->>> IGNORE BELOW THIS LINE <<<
--->
+<p align="center">
+  <img src="./docs/preview.png" alt="Natro Macro - UI revamp interface preview" width="860" />
+</p>
 
-<!-- no official site warning -->
-> [!CAUTION]
-> We do **not** have a website. The only official place to download Natro Macro is this repository and [discord.gg/natromacro][discord-link].
+---
 
-<div align="center">
+## What's Changed from Upstream Natro Macro
 
-<!-- logo banner -->
-<picture>
-  <source width="200px" media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NatroTeam/.github/main/profile/assets/banners/natro-logo-light.svg"> <!-- light theme (black text) -->
-  <img src="https://raw.githubusercontent.com/NatroTeam/.github/main/profile/assets/banners/natro-logo-dark.svg"> <!-- dark theme (light text) -->
-</picture>
-<br>
+Built on **Natro Macro v1.1.2** with engine updates from **`NatroTeam/NatroMacroDev`** (`OCR-text-search` branch, commit `d137acb2df`):
 
-<!-- shields and contents -->
-[![][latest-release-shield]][latest-release-link]
-[![][downloads-shield]][downloads-link]
-[![][discord-shield]][discord-link]
-<br>
-An open-source Bee Swarm Simulator macro written in AutoHotkey!<br>
-</div>
+- **Modern Frameless WebView2 UI (`ModernUI.ahk` / `ModernUIBridge.ahk` / `ui/`):**
+  - Preserves Natro Macro's exact 9-tab structure (`Gather`, `Collect/Kill`, `Boost`, `Quests`, `Planters`, `Status`, `Settings`, `Misc`, `Credits`) and 100% of Natro's underlying settings, hotkeys, patterns, paths, and submacros.
+  - Smoothly resizable & maximizable frameless window with crisp native WebView2 vector scaling (`put_ZoomFactor`) and proper Windows taskbar work-area clamping.
+  - Dark & Light themes with 9 accent colors, preset switcher, and local system fonts (`Segoe UI Variable` / `Segoe UI`).
+- **Windows OCR Engine Upgrade:** Includes the upstream `NatroMacroDev` `OCR-text-search` hive/text detection improvements.
+- **Offline by Default (Discord Webhook/Bot Preserved):**
+  - Removed all auto-update checks, GitHub API fetches (`releases`, `tags`, `compare`, `contributors.txt`, `beesmas.txt`), `update.bat`, and external font CDNs.
+  - Beesmas is set permanently **Inactive**.
+  - **Discord Webhook & Bot integration** (`Status.ahk`, `StatMonitor.ahk`, `Discord.ahk`, Night Detection Announcements) remains fully functional.
 
+---
 
-<a name="installation"><h2>🛠️ Installation</h2></a>
+## Installation & Usage
 
-1. Download `Natro_Macro_v#.#.#.zip` from the [latest release][latest-release-link]
-2. Open `Natro_Macro_v#.#.#` and double-click the folder inside
-3. Run `START.bat` and wait for the macro to load
+1. Download or clone this repository.
+2. Run `START.bat` inside the project folder.
+3. Configure your settings just like standard Natro Macro (classic `settings\nm_config.ini` format is preserved).
 
+> [!NOTE]
+> Requires **Windows 10 or Windows 11** with **Microsoft Edge WebView2 Runtime** (preinstalled on modern Windows) and the **English (`en-US`)** Windows OCR language pack for hive/honey OCR.
 
-<a name="community"><h2>🌎 Community</h2></a>
+---
 
-[**Join us on Discord!**][discord-link]
+## Credits & Upstream Sources
 
-This is where you can connect with the community, access guides and help channels, and download custom patterns, paths, and themes!
+- **Natro Macro** (Core engine, paths, patterns, submacros, image assets): Created by [Natro Team](https://github.com/NatroTeam) — [Official GitHub](https://github.com/NatroTeam/NatroMacro) · [Official Discord](https://discord.gg/natromacro) · Licensed under **GNU GPL v3.0**.
+- **Revolution Macro** (Visual UI inspiration only — **zero Revolution Macro code, models, or assets are included**): Created by Liam (`nosyliam`) / Revolution Software LLC — [revolutionmacro.com](https://revolutionmacro.com) · [GitHub](https://github.com/nosyliam/revolution-macro) · [Discord](https://discord.gg/revolutionmacro).
+- **UI Styling & Icons:** Independently implemented using [Mantine](https://mantine.dev/) (MIT License) dark/light color conventions and [Tabler Icons](https://tabler.io/icons) (MIT License).
+- See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for the complete list of third-party libraries, bundled AutoHotkey binaries, and licenses.
 
-Discord is our main platform for troubleshooting and update news!
+---
 
-<a href="https://discord.gg/natromacro">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="http://invidget.switchblade.xyz/natromacro?theme=light"> <!-- light theme -->
-    <img alt="discord-invite-widget" width=500 src="http://invidget.switchblade.xyz/natromacro"> <!-- dark theme -->
-  </picture>
-</a>
+## License & Disclaimer
 
+Copyright © Natro Team (upstream Natro Macro) and contributors to **Natro Macro - UI revamp**.
 
-<a name="contributing"><h2>⌨️ Contributing</h2></a>
+This project is free software licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE.md](./LICENSE.md) for full terms.
 
-Natro Macro is an open-source project. We greatly appreciate all contributions, whether you are helping us fix bugs or suggesting new features. If you want to get started, read our [Contributing Guidelines][contributing-link] first.
-
-- **Bugs**: If you find an issue or run into an error message while using the macro, please create a [bug report][bug-report-link].
-- **Suggestions**: If you have an idea for a feature that you'd like to see in the macro, please submit a [suggestion][suggestion-link].
-- **Code/Development**: If you are interested in developing features for the macro, check out the development repository @ [NatroMacroDev][natromacrodev-link]
-
-For discussions, please join us on [Discord][discord-link] instead!
-
-
-<a name="credits"><h2>💝 Credits</h2></a>
-
-Natro Macro wouldn't be possible without the help and inspiration of many extraordinary individuals.<br>
-We want to show our gratitude to all of you, so please check out our [list of credits][credits-link]!
-
-Thank you all for your hard work and support!
-
-
-<a name="stars"><h2>🌠 Stars</h2></a>
-
-If Natro Macro helped you, let us know by giving it a ⭐ $\color{yellow}{\textsf{Star}}$ on GitHub!<br>
-You can do this by clicking the Star button at the top of the page!
-
-<a href="https://github.com/NatroTeam/NatroMacro/stargazers">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="http://reporoster.com/stars/NatroTeam/NatroMacro"> <!-- light theme -->
-    <img alt="stargazer-widget" src="http://reporoster.com/stars/dark/NatroTeam/NatroMacro"> <!-- dark theme -->
-  </picture>
-</a>
-
-<a name="license"><details><summary><h4>📝 License</h4></summary></a>
-Copyright © [Natro Team][github-profile-link]<br>
-This project is licensed under [GNU GPL v3.0](./LICENSE.md)
-
-</details>
-
-<!-- links -->
-[latest-release-shield]: https://img.shields.io/github/v/release/NatroTeam/NatroMacro?logo=github&logoColor=white&labelColor=black&color=faa125
-[latest-release-link]: https://github.com/NatroTeam/NatroMacro/releases/latest
-[downloads-shield]: https://img.shields.io/github/downloads/NatroTeam/NatroMacro/total?label=downloads&labelColor=black&color=40ca53&logo=data:image/svg%2bxml;base64,PHN2ZwogICB2aWV3Qm94PSIwIDAgMjQgMjQiCiAgIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGgKICAgICBmaWxsPSIjZmZmIgogICAgIGQ9Ik0gMTIsMC4yMDk2MTUxNSBBIDExLjc5MDM4NSwxMS43OTAzODUgMCAxIDAgMjMuNzkwMzg1LDEyIDExLjc5MDM4NSwxMS43OTAzODUgMCAwIDAgMTIsMC4yMDk2MTUxNSBaIE0gOS4zMDAwMDE5LDkuOTgzODQ0MiAxMC44MjA5NjIsMTEuNTE2NTk0IFYgNC45MjU3NjkxIGggMi4zNTgwNzYgViAxMS41MTY1OTQgTCAxNC42OTk5OTgsOS45OTU2MzQ2IDE2LjM2MjQ0MiwxMS42NTgwNzkgMTIsMTYuMDIwNTIxIDcuNjI1NzY3MiwxMS42NTgwNzkgWiBNIDE2LjcxNjE1NCwxOS4wNzQyMzEgSCA3LjI4Mzg0NjEgdiAtMi4zNTgwNzcgaCA5LjQzMjMwNzkgeiIKICAgICAvPgo8L3N2Zz4K
-[downloads-link]: https://github.com/NatroTeam/NatroMacro/releases
-[discord-shield]: https://img.shields.io/discord/1012610056921038868?logo=discord&logoColor=white&label=discord&labelColor=black&color=5865f2
-[discord-link]: https://discord.gg/natromacro
-[contributing-link]: https://github.com/NatroTeam/.github/blob/main/CONTRIBUTING.md
-[credits-link]: https://github.com/NatroTeam/.github/blob/main/CREDITS.md
-[bug-report-link]: https://github.com/NatroTeam/NatroMacro/issues/new?assignees=&labels=bug%2Cneeds+triage&projects=&template=bug.yml
-[suggestion-link]: https://github.com/NatroTeam/NatroMacro/issues/new?assignees=&labels=suggestion%2Cneeds+triage&projects=&template=suggestion.yml
-[github-profile-link]: http://github.com/NatroTeam
-[discord-banner-link]: https://invidget.switchblade.xyz/natromacro
-[natromacrodev-link]: https://github.com/NatroTeam/NatroMacroDev
+**THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.** Use of automation/macros in Roblox / Bee Swarm Simulator is solely at your own risk.

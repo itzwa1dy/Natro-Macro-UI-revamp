@@ -9,6 +9,10 @@ Natro Macro is free software: you can redistribute it and/or modify it under the
 Natro Macro is distributed in the hope that it will be useful. This does not give you the right to steal sections from our code, distribute it under your own name, then slander the macro.
 
 You should have received a copy of the license along with Natro Macro. If not, please redownload from an official source.
+
+Modified for "Natro Macro - UI revamp" (2026-12-09):
+- Guarded startup Discord connect embed on discordCheck = 1
+- Updated Discord embed & bot command labels to "Natro Macro - UI revamp"
 */
 
 #NoTrayIcon
@@ -24,6 +28,7 @@ You should have received a copy of the license along with Natro Macro. If not, p
 #Include "DurationFromSeconds.ahk"
 #Include "Roblox.ahk"
 #Include "ErrorHandling.ahk"
+#include "LevenshteinDistance.ahk"
 
 SetWorkingDir A_ScriptDir "\.."
 CoordMode "Mouse", "Client"
@@ -84,6 +89,8 @@ MonsterRespawnTime := A_Args[35]
 
 HoneyUpdateSSCheck := A_Args[36]
 discordUIDCommands := A_Args[37]
+VersionID := (A_Args.Length >= 38 && A_Args[38] != "") ? A_Args[38] : "1.1.2"
+RevVersionID := (A_Args.Length >= 39 && A_Args[39] != "") ? A_Args[39] : "1.0.0"
 
 pToken := Gdip_Startup()
 OnExit(ExitFunc)
@@ -94,7 +101,8 @@ OnMessage(0x5553, nm_setGlobalStr, 255)
 OnMessage(0x5556, nm_sendHeartbeat)
 OnMessage(0x5559, nm_sendItemPicture)
 
-discord.SendEmbed("Connected to Discord!", 5066239)
+if (discordCheck = 1)
+	discord.SendEmbed("Natro Macro - UI revamp v" RevVersionID " (Natro Macro v" VersionID ") connected to Discord!", 5066239)
 
 planters := Map(), planters.CaseSense := 0
 planters["blueclayplanter"] := {bitmap: Gdip_BitmapFromBase64("iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAMAAAC7IEhfAAAB2lBMVEUAAAAeHh42NjY1NTUyMjIoKCgkJCQaGho1NTU2NjYzMzM0NDQzMzMvLy8tLS0qKio2NjY2NjYzMzM0NDQxMTEuLi4uLi4qKio2NjY1NTU0NDQsLCwvLy8kJCQyMjIzMzMzMzMzMzMyMjI0NDQ1NTUyMjIyMjIxMTEvLy8wMDEtLS0tLS05WbpAZs8/UH82NjY2NjdAZs5NcddAZcw4WLZOctg2N0I1NjY5WrsyTqE4WLg3V7QyT6Q5Wrg1VLE/UIJMb9Y9Ycc6W70tSJU+UYRMb9NFadFCZ9BBZ85Mbco4VbEzUKc3UKYxTZ4sRpM3O0w1Nz01NztJbdVFaM1KacJBYLo2VrMwTKAuSpo/VJE3TJFAU403SYo/Uoc4R3s3RHA6QmQ3P2A2PVc2O1E2NjlNb9BHactBZMlGZ8ZFZL40VK40U6w3U6szUqpAWaQ2Tp88U5wwTJw1SY03Qmw2QGk2OkdGa9NHa9JJa88+ZMpKasg6XcBEYbU8W643VK1EXqo4U6Y3UaItSJc6To41RYs/Uok3RXg3PVtEZsJAYcI/YL4+XbdBXbFGYK9EXKM2TZo/VplBVpY3TJU7TIo7S4c4SIIyO1xKbM9CZMY8X8I4Va49UJIuQ4U1QYKebRTcAAAALHRSTlMABP33xTITCfH73sqGY0Ia6uK7tXtMLB3awKxGOyWwpZmTb9fQzoBsW1lZI7SYQXAAAANuSURBVDjLfdVnV9pQGMDxECxiAdFau/ceofdmEPaSpSAbyl6Ce++9q3bvPb5rb5KCKNj/i5wc7i95yD05J1i1ZuUjheJGE5dMDABoa2q6pLjcjB3rqvyOVAMAhGwgECj1FQulAAsBaGm/eUVUwx7fbAOh+YLjw9s30R5Uf79z6MWrqc/5+TIUXzpfdecuQPbJmxUnRanVFGV19vesDD1/8Z2m6ZdTsyHQpBSY6NQFWFhDxvptYGj49cT79J7DYbE4ssmJWPfC4BQLLgr/9JYUFqKUMxKbSO45LE9qs2xSVOQTFPPDr0qDuRVrZDOJTF3ZAbUzNo8rOHgK7EeskYknDUsuqRcHD8BZHmo+dbvpZEOXfq6m3HShAr/QKvK1o05Z9t5GKcqlomfBPQHmaZWKjL1PZy0CcGSz6fSHzWg/2ioXqSJzQCbiYXFQhepe6okOD6+txYaHBgaWnJSasi64uAXyMzzNwXMtgZc8DFspCi2r+ajwoptEd+PgrgCbb7OvOIio2+1aCIfDiy6Xu1t12C8BYnfL66qGkSqhXY0AZXCXbKyE6DwQ4Fm8OPgfSK6zsAPjOi8OTdHkSdOXuw6guJWHzTLIrp8EbV0eFl5vrr6O+zYVeYygaNuqltgKwU7sX514ybBqs9F8JIkOy8s2249VrZYgiMlyS2sFSqTBbcJEaLXaLi5unSNCKdimrEBRB8gQJ/R0JoTfxyopYF5fb7ifGKP9K7hWha0tfRtmhl98ahZOmFGj0WvWj0/7v4KOKryM9037vHo0yDid8BnN6ILxhN/u03l99t8suH54Rzw4s7MzQph1dr8/odONGrwJf3x0XKfz2UsacWcVSmQgN2JPGOM7du+IwaxDwB9n0IDRke2gRi7Camcbxqd18biZf1Kv0WhEjusdxK9ihymlwS1Cb2CIujKgXVIDRWfgDNGwHDiD1SYHc3pTA8fMHYOdOLtNHMZfM+Yhenv7wI0jUHIRzDFEr8FEML0MQuhgmpkkNj4GwQPsSK3i0EfTs0kt4fnjQROf/UR4TD9W1IivHIWia+DAMDbJGY8J7YoBnW1kShrNJRF2tHNt5RSDCMFvEuPZSs3OQ4CfkWDHkwN2bnb/SyaVyuTyxQBb1kC8/Wy9w863AwAgH+BqEV98qMQadaoDB5Wk8ltXJLXfjr8sUSDBBtdhwQAAAABJRU5ErkJggg==")
@@ -809,7 +817,7 @@ CreateHoneyBitmap(honey := 1, backpack := 1)
 
 nm_command(command)
 {
-	global commandPrefix, MacroState, planters, timers, settings, blender, shrine, priorityListNumeric
+	global commandPrefix, MacroState, planters, timers, settings, blender, shrine, priorityListNumeric, VersionID, RevVersionID
 	static ssmode := "All"
 	, defaultPriorityList := ["Night", "Mondo", "Planter", "Bugrun", "Collect", "QuestRotate", "Boost", "GoGather"]
 
@@ -1032,17 +1040,17 @@ nm_command(command)
 					},
 					{
 						"name": "' commandPrefix 'stop",
-						"value": "Stop and reload Natro Macro (``F3``)",
+						"value": "Stop and reload Natro Macro - UI revamp v' RevVersionID ' (Natro Macro v' VersionID ') (``F3``)",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'pause",
-						"value": "Pause/unpause Natro Macro (``F2``)",
+						"value": "Pause/unpause Natro Macro - UI revamp v' RevVersionID ' (Natro Macro v' VersionID ') (``F2``)",
 						"inline": true
 					},
 					{
 						"name": "' commandPrefix 'start",
-						"value": "Start Natro Macro (``F1``)",
+						"value": "Start Natro Macro - UI revamp v' RevVersionID ' (Natro Macro v' VersionID ') (``F1``)",
 						"inline": true
 					},
 					{
@@ -1181,7 +1189,7 @@ nm_command(command)
 				natroPID := WinGetPID()
 			DetectHiddenWindows 0
 			if (windowPID = natroPID)
-				discord.SendEmbed("Cannot close Natro Macro window!", 16711731, , , , id)
+				discord.SendEmbed("Cannot close Natro Macro - UI revamp v" RevVersionID " (Natro Macro v" VersionID ") window!", 16711731, , , , id)
 			else
 			{
 				title := WinGetTitle("ahk_id " hwnd)
@@ -2421,7 +2429,7 @@ nm_command(command)
 		}
 		
 		case "FindItem":
-		static items := ["Cog", "Ticket", "SprinklerBuilder", "BeequipCase", "Gumdrops", "Coconut", "Stinger", "Snowflake", "MicroConverter", "Honeysuckle", "Whirligig", "FieldDice", "SmoothDice", "LoadedDice", "JellyBeans", "RedExtract", "BlueExtract", "Glitter", "Glue", "Oil", "Enzymes", "TropicalDrink", "PurplePotion", "SuperSmoothie", "MarshmallowBee", "Sprout", "MagicBean", "FestiveBean", "CloudVial", "NightBell", "BoxOFrogs", "AntPass", "BrokenDrive", "7ProngedCog", "RoboPass", "Translator", "SpiritPetal", "Present", "Treat", "StarTreat", "AtomicTreat", "SunflowerSeed", "Strawberry", "Pineapple", "Blueberry", "Bitterberry", "Neonberry", "MoonCharm", "GingerbreadBear", "AgedGingerbreadBear", "WhiteDrive", "RedDrive", "BlueDrive", "GlitchedDrive", "ComfortingVial", "InvigoratingVial", "MotivatingVial", "RefreshingVial", "SatisfyingVial", "PinkBalloon", "RedBalloon", "WhiteBalloon", "BlackBalloon", "SoftWax", "HardWax", "CausticWax", "SwirledWax", "Turpentine", "PaperPlanter", "TicketPlanter", "FestivePlanter", "PlasticPlanter", "CandyPlanter", "RedClayPlanter", "BlueClayPlanter", "TackyPlanter", "PesticidePlanter", "HeatTreatedPlanter", "HydroponicPlanter", "PetalPlanter", "ThePlanterOfPlenty", "BasicEgg", "SilverEgg", "GoldEgg", "DiamondEgg", "MythicEgg", "StarEgg", "GiftedSilverEgg", "GiftedGoldEgg", "GiftedDiamondEgg", "GiftedMythicEgg", "RoyalJelly", "StarJelly", "BumbleBeeEgg", "BumbleBeeJelly", "RageBeeJelly", "ShockedBeeJelly"]
+		#Include "%A_ScriptDir%\..\lib\data\ItemArray.ahk"
 		UI := SubStr(command.content, StrLen(commandPrefix)+10) ; user input
 		if !(UI) {
 			command_buffer.RemoveAt(1)
@@ -2468,7 +2476,7 @@ nm_command(command)
 					str := StrReplace(StrReplace(StrReplace(str, '\', '\\'), '`n', '\n'), '`r', '')
 				}
 				A_Clipboard := str
-				discord.SendEmbed('**Debug Log**\nTo get help with debugging you can join [our discord](https:\/\/discord.gg\/invite\/xbkXjwWh8U)', , str, , , id)
+				discord.SendEmbed('**Natro Macro - UI revamp v' RevVersionID ' (Natro Macro v' VersionID ') Debug Log**', , str, , , id)
 			}
 			DetectHiddenWindows 0
 
@@ -2481,24 +2489,6 @@ nm_command(command)
 	}
 
 	command_buffer.RemoveAt(1)
-	LevenshteinDistance(s1, s2) {
-		len1 := StrLen(s1), len2 := StrLen(s2)
-		s1 := StrSplit(s1), s2 := StrSplit(s2)
-		d := {}, d.0 := { 0: 0 }
-		Loop len1
-			d.%A_Index% := { 0: A_Index }
-		Loop len2
-			d.0.%A_Index% := A_Index
-		Loop len1 {
-			i := A_Index
-			Loop len2 {
-				j := A_Index  ; only for simplicity
-				cost := s1[i] != s2[j]
-				d.%i%.%j% := Min(d.%i - 1%.%j% + 1, d.%i%.%j - 1% + 1, d.%i - 1%.%j - 1% + cost)
-			}
-		}
-		return d.%len1%.%len2%
-	}
 	findClosestItem(arr,needle) {
 		dist := StrLen(needle)
 		for i,v in arr

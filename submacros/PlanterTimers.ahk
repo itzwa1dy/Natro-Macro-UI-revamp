@@ -9,6 +9,9 @@ Natro Macro is free software: you can redistribute it and/or modify it under the
 Natro Macro is distributed in the hope that it will be useful. This does not give you the right to steal sections from our code, distribute it under your own name, then slander the macro.
 
 You should have received a copy of the license along with Natro Macro. If not, please redownload from an official source.
+
+Modified for "Natro Macro - UI revamp" (2026-12-09):
+- Removed dependency on legacy USkin.dll / .msstyles skinning
 */
 
 #SingleInstance Force
@@ -40,12 +43,7 @@ ReloadScript(ahkpath) {
 	Run '"' ahkpath '" /restart ' params
 }
 
-; GUI skinning: https://www.autohotkey.com/boards/viewtopic.php?f=6&t=5841&hilit=gui+skin
-GuiTheme := IniRead("settings\nm_config.ini", "Settings", "GuiTheme", "MacLion3")
-DllCall(DllCall("GetProcAddress"
-	, "Ptr", DllCall("LoadLibrary", "Str", A_WorkingDir "\nm_image_assets\Styles\USkin.dll")
-	, "AStr", "USkinInit", "Ptr")
-	, "Int", 0, "Int", 0, "AStr", A_WorkingDir "\nm_image_assets\styles\" GuiTheme ".msstyles")
+; Legacy USkin.dll skinning removed (uses native Windows styling)
 
 ; GUI position
 TimerX := IniRead("settings\nm_config.ini", "Planters", "TimerX", 0)
@@ -769,6 +767,5 @@ ba_saveTimerGui() {
 
 ba_timersExit(*) {
 	ba_saveTimerGui()
-	DllCall(A_WorkingDir "\nm_image_assets\Styles\USkin.dll\USkinExit")
 	try Gdip_Shutdown(pToken)
 }
